@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reserva tu cupo · Aventuras en la naturaleza</title>
+<meta name="claude:search" content="Página de reservas de tours en Panamá: Pozo Azul + Tavida, Macho de Monte + El Trueno y San Blas + Cayos Holandeses. La persona elige un viaje, llena sus datos y envía la reserva por WhatsApp. Colores verdes y amarillos, estilo de afiche turístico.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f8f1;--card:#fff;--ink:#12263a;--muted:#5a6b78;--brand:#0f3d2e;--accent:#f6c915;--accent-ink:#12263a;--line:#dbe5d6;--wa:#1faa59;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a14;--card:#15271f;--ink:#eef5ee;--muted:#9bb0a3;--brand:#0a2a1f;--line:#26402f}}
+:root[data-theme="dark"]{--bg:#0d1a14;--card:#15271f;--ink:#eef5ee;--muted:#9bb0a3;--brand:#0a2a1f;--line:#26402f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{background:linear-gradient(135deg,#0f5c3a,#1b8a52 60%,#2bb3a0);color:#fff;padding:40px 20px 56px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px);font-weight:900}
+header p{margin:0;opacity:.95;font-size:18px}
+main{max-width:980px;margin:-32px auto 40px;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.hero{height:130px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.h1{background:linear-gradient(135deg,#2e9e5b,#2bb3a0)}
+.h2{background:linear-gradient(135deg,#1c6b44,#4aa8a0)}
+.h3{background:linear-gradient(135deg,#1cb5d6,#3fd0c0)}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{margin:0;font-size:22px}
+.tag{color:var(--muted);font-size:14px;margin:0}
+.date{font-weight:700}
+.price{font-size:34px;font-weight:900}
+.price small{font-size:14px;font-weight:600;color:var(--muted)}
+ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:16px}
+.pick{background:var(--accent);color:var(--accent-ink);margin-top:auto}
+.pick:hover{filter:brightness(.95)}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+section.form{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin-top:24px}
+section.form h2{margin:0 0 4px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.total{margin:16px 0;padding:14px;border-radius:12px;background:var(--bg);display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.send{width:100%;background:var(--wa);color:#fff;font-size:18px}
+.err{color:#c0392b;font-size:14px;margin-top:8px;min-height:18px}
+#ok{display:none;text-align:center}
+#ok .check{font-size:54px}
+#ok .code{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:900;padding:6px 14px;border-radius:999px;margin:8px 0}
+#ok p{color:var(--muted)}
+.sum{text-align:left;background:var(--bg);border-radius:12px;padding:14px;margin:14px 0;font-size:15px}
+.link{background:none;color:var(--muted);text-decoration:underline;font-weight:600;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Reserva tu cupo</h1>
+  <p>Naturaleza, agua cristalina y aventura</p>
+</header>
+<main>
+  <div class="grid" id="trips"></div>
+
+  <section class="form" id="form">
+    <div id="formWrap">
+      <h2>Tus datos</h2>
+      <p class="tag">Elige un viaje arriba y completa el formulario.</p>
+      <label for="trip">Viaje</label>
+      <select id="trip"></select>
+      <label for="name">Nombre completo</label>
+      <input id="name" autocomplete="name" placeholder="Tu nombre">
+      <div class="row">
+        <div><label for="phone">Teléfono / WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="6000-0000"></div>
+        <div><label for="qty">Cantidad de personas</label><input id="qty" type="number" min="1" max="30" value="1"></div>
+      </div>
+      <label for="notes">Comentarios (opcional)</label>
+      <textarea id="notes" rows="2" placeholder="Punto de salida, alergias, niños…"></textarea>
+      <div class="total"><span>Total estimado</span><span id="total">$0</span></div>
+      <button class="send" id="submit">Reservar por WhatsApp</button>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div id="ok">
+      <div class="check">✅</div>
+      <h2>¡Solicitud de reserva lista!</h2>
+      <div class="code" id="code"></div>
+      <div class="sum" id="sum"></div>
+      <p>Si WhatsApp no se abrió solo, toca el botón para enviar tu reserva. Recibirás la confirmación por ese mismo chat.</p>
+      <a class="btn send" id="waLink" target="_blank" rel="noopener" style="display:block;text-decoration:none">Enviar por WhatsApp</a>
+      <button class="link" id="again">Hacer otra reserva</button>
+    </div>
+  </section>
+</main>
+<footer>Tu cupo queda confirmado cuando recibas nuestra respuesta por WhatsApp.</footer>
+
+<script>
+// ⚠️ CAMBIA ESTE NÚMERO: código de país + número, sin + ni espacios (Panamá = 507)
+const WHATSAPP = "50760000000";
+
+const TRIPS = [
+  {id:"pozo",icon:"💧",cls:"h1",name:"Pozo Azul + Tavida",tag:"Una aventura en la naturaleza",date:"Domingo 24 de Enero",price:45,
+   inc:["Transporte desde Chitré","Entrada a Pozo Azul","Transporte 4x4","Entrada a la Cascada Tavida"]},
+  {id:"macho",icon:"🏞️",cls:"h2",name:"Macho de Monte + El Trueno",tag:"Doble aventura en la naturaleza",date:"Domingo 21 de Febrero",price:70,
+   inc:["Transporte","Guía local"]},
+  {id:"sanblas",icon:"🏝️",cls:"h3",name:"San Blas + Cayos Holandeses",tag:"Dos días en el paraíso",date:"Sábado 20 y Domingo 21 de Marzo",price:260,
+   inc:["2 días / 1 noche","Todo incluido"]}
+];
+const $ = id => document.getElementById(id);
+const grid = $("trips"), sel = $("trip");
+
+TRIPS.forEach(t=>{
+  const c = document.createElement("div");
+  c.className = "card"; c.id = "c-"+t.id;
+  c.innerHTML = `<div class="hero ${t.cls}">${t.icon}</div><div class="body">
+    <h2>${t.name}</h2><p class="tag">${t.tag}</p>
+    <div class="date">📅 ${t.date}</div>
+    <div class="price">$${t.price} <small>por persona</small></div>
+    <ul>${t.inc.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <button class="pick" data-id="${t.id}">Reservar este viaje</button></div>`;
+  grid.appendChild(c);
+  sel.add(new Option(`${t.name} — ${t.date} ($${t.price})`, t.id));
+});
+
+function current(){ return TRIPS.find(t=>t.id===sel.value); }
+function refresh(){
+  const q = Math.max(1, parseInt($("qty").value)||1);
+  $("total").textContent = "$" + (current().price*q);
+  TRIPS.forEach(t=>$("c-"+t.id).classList.toggle("sel", t.id===sel.value));
+}
+grid.addEventListener("click", e=>{
+  const b = e.target.closest(".pick"); if(!b) return;
+  sel.value = b.dataset.id; refresh();
+  $("form").scrollIntoView({behavior:"smooth"});
+  $("name").focus({preventScroll:true});
+});
+sel.addEventListener("change", refresh);
+$("qty").addEventListener("input", refresh);
+
+function newCode(){
+  const s = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = "";
+  for(let i=0;i<4;i++) r += s[Math.floor(Math.random()*s.length)];
+  return "RES-" + r;
+}
+
+$("submit").addEventListener("click", ()=>{
+  const name = $("name").value.trim(), phone = $("phone").value.trim();
+  const qty = Math.max(1, parseInt($("qty").value)||1), notes = $("notes").value.trim();
+  if(name.length < 3){ $("err").textContent = "Escribe tu nombre completo."; return; }
+  if(phone.replace(/\D/g,"").length < 7){ $("err").textContent = "Escribe un teléfono válido."; return; }
+  $("err").textContent = "";
+  const t = current(), total = t.price*qty, code = newCode();
+  const msg = `¡Hola! Quiero reservar un cupo 🌿\n\n` +
+    `Código: ${code}\nViaje: ${t.name}\nFecha: ${t.date}\nPersonas: ${qty}\n` +
+    `Total: $${total}\nNombre: ${name}\nTeléfono: ${phone}` +
+    (notes ? `\nComentarios: ${notes}` : "") + `\n\nQuedo atento(a) a la confirmación.`;
+  const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  $("code").textContent = code;
+  $("sum").innerHTML = `<b>${t.name}</b><br>📅 ${t.date}<br>👥 ${qty} persona(s) · <b>$${total}</b><br>👤 ${name} · ${phone}`;
+  $("waLink").href = url;
+  $("formWrap").style.display = "none"; $("ok").style.display = "block";
+  $("form").scrollIntoView({behavior:"smooth"});
+  try{ window.open(url, "_blank", "noopener"); }catch(e){}
+});
+
+$("again").addEventListener("click", ()=>{
+  $("ok").style.display = "none"; $("formWrap").style.display = "block";
+  $("name").value = ""; $("notes").value = ""; $("qty").value = 1; refresh();
+});
+refresh();
+</script>
+</body>
+</html>
